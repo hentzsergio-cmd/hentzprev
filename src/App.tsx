@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
-import { FileStack, ShieldAlert, Calculator, Scale, UserPlus, UserCog, UserX } from 'lucide-react'
+import { FileStack, ShieldAlert, Calculator, Scale, UserPlus, UserCog, UserX, LogOut } from 'lucide-react'
+import { estaAutenticado, sair } from './auth'
+import { Login } from './ui/Login'
 import { casoExemplo } from './data/exemplo'
 import { simular } from './domain/simulacao'
 import { auditar } from './domain/auditoria'
@@ -40,6 +42,7 @@ export default function App() {
   const [casoAtualId, setCasoAtualId] = useState<string | null>(null)
   const [beneficiarios, setBeneficiarios] = useState<Beneficiario[]>(() => listarBeneficiarios())
   const [modal, setModal] = useState<'editar' | 'excluir' | null>(null)
+  const [autenticado, setAutenticado] = useState(() => estaAutenticado())
 
   const resultado = useMemo(() => simular(caso), [caso])
   const achados = useMemo(() => auditar(caso), [caso])
@@ -89,6 +92,10 @@ export default function App() {
     }
   }
 
+  if (!autenticado) {
+    return <Login onEntrar={() => setAutenticado(true)} />
+  }
+
   return (
     <div className="mx-auto flex min-h-full max-w-6xl flex-col px-4 py-6">
       <header className="mb-6 flex flex-wrap items-center gap-3">
@@ -126,6 +133,16 @@ export default function App() {
             className="flex items-center gap-2 rounded-lg border border-rose-700 px-3 py-2 text-sm font-medium text-rose-300 hover:bg-rose-950/40"
           >
             <UserX className="h-4 w-4" /> Excluir Beneficiário
+          </button>
+          <button
+            onClick={() => {
+              sair()
+              setAutenticado(false)
+            }}
+            title="Sair"
+            className="flex items-center gap-2 rounded-lg border border-slate-700 px-3 py-2 text-sm font-medium text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+          >
+            <LogOut className="h-4 w-4" /> Sair
           </button>
         </div>
       </header>

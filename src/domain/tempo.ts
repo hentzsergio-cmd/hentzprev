@@ -92,6 +92,7 @@ export function calcularTempoContribuicao(vinculos: Vinculo[], dataLimite: strin
 export function calcularIdade(dataNascimento: string, dataRef: string): { anos: number; meses: number } {
   const nasc = parseData(dataNascimento)
   const ref = parseData(dataRef)
+  if (Number.isNaN(nasc.getTime()) || Number.isNaN(ref.getTime())) return { anos: 0, meses: 0 }
   let anos = ref.getFullYear() - nasc.getFullYear()
   let meses = ref.getMonth() - nasc.getMonth()
   if (ref.getDate() < nasc.getDate()) meses -= 1

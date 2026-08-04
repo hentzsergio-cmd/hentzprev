@@ -37,6 +37,9 @@ npm install
 npm run dev      # http://localhost:5173
 ```
 
+No Windows, você também pode dar duplo clique em **`Iniciar-HentzPrev.bat`**, que instala as
+dependências (se necessário) e abre o navegador automaticamente.
+
 ## Build e lint
 
 ```bash
